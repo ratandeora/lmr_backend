@@ -5,6 +5,7 @@ import { Icon } from "@/icons"
 import { getInsights, getInsightsPage, getSettings } from "@/lib/api"
 import { pad, src } from "@/lib/format"
 import { buildMetadata } from "@/lib/seo"
+import { SmartLink } from "@/components/SmartLink"
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata((await getInsightsPage()).seo)
@@ -20,7 +21,7 @@ export default async function Page() {
           <Breadcrumbs homeLabel={settings.labels.home} items={[{ label: page.breadcrumbLabel }]} />
           <div className="insight-grid">
             {insights.map((article, index) => (
-              <a className="insight-card" href={`/insights/${article.slug}`} key={article.slug}>
+              <SmartLink className="insight-card" href={`/insights/${article.slug}`} key={article.slug}>
                 <img src={src(article.image)} alt="" />
                 <div>
                   <small>{page.cardLabel} {pad(index + 1)}</small>
@@ -28,7 +29,7 @@ export default async function Page() {
                   <p>{article.description}</p>
                   <strong>{page.readLabel} <Icon name="arrow" /></strong>
                 </div>
-              </a>
+              </SmartLink>
             ))}
           </div>
         </div>
